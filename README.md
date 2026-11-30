@@ -14,8 +14,26 @@ sudo install -m 0755 -d /etc/apt/keyrings
 sudo curl -fsSL "https://download.docker.com/linux/${DISTRO}/gpg" -o /etc/apt/keyrings/docker.asc
 sudo chmod a+r /etc/apt/keyrings/docker.asc
 
-sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin```
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+Running this code allows the program to securely download and verify that the docker components that are to be downloaded and built are all specifically for your distribution and are all securely grabbed from docker.
 
+3.) Verify install
+To verify that the install worked properly, we will run the following command:
+```
+sudo systemctl enable --now docker
+```
+Running this command, it will tell us if systemctl recognizes docker, and if it does and runs, the install was successful.
+We will also run the following to verify that docker's containers are able to generate and run properly.
+```
+sudo docker run --rm hello-world
+```
+If it works, you will see a hello message from the container that states what was done to run the program.
+For ease, you can also run these commands to allow your user account to run docker commands without the sudo prefix
+```
+sudo usermod -aG docker $USER
+newgrp docker
+```
 
 # arch.linux.install
 

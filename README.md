@@ -68,7 +68,7 @@ If not, run the following command to have systemctl enable docker
 ```
 systemctl enable docker
 ```
-Now we will inspect the containers themself.
+Now we will inspect the containers themself. This command will output a list of all the modules and their restart policies.
 ```
 docker inspect -f "{{.Name}} -> {{.HostConfig.RestartPolicy.Name}}" $(docker ps -aq)
 ```

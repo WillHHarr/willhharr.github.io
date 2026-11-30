@@ -28,12 +28,56 @@ We will also run the following to verify that docker's containers are able to ge
 ```
 sudo docker run --rm hello-world
 ```
-If it works, you will see a hello message from the container that states what was done to run the program.
+If it works, you will see a hello message from the example container that states what was done to run the program.
 For ease, you can also run these commands to allow your user account to run docker commands without the sudo prefix
+
+4.) Installing DockerSamples example voting app
+First you will need to make sure you install git to download the docker examples properly. In addition, adding a new group and adding it to your user to remove the sudo requirements for docker.
 ```
+sudo apt-get update && sudo apt-get install -y git curl
 sudo usermod -aG docker $USER
 newgrp docker
 ```
+Next, you will need to git clone the docker voting app sample and enter that directory.
+```
+git clone https://github.com/dockersamples/example-voting-app.git
+cd example-voting-app
+```
+You will then have docker compose build the container apps neccesary for the voting apps to function.
+```
+docker compose up -d --build
+```
+Finally, you will need to expose the ports 8080 and 8081 to the firewall to allow the voting app to be accessed.
+```
+sudo ufw allow 8080/tcp
+sudo ufw allow 8081/tcp
+```
+You should now be able to access the voting app on the following address.
+```
+Voting app: http://<VM_IP>:8080
+Results app: http://<VM_IP>:8081
+```
+5.) Docker restart persistence 
+We now need to make sure that docker and our containers will reboot upon the main device being shut down. 
+First, we will check docker itself.
+```
+systemctl is-enabled docker
+```
+If it outputs enabled, docker is good and persistent on resets.
+If not, run the following command to have systemctl enable docker
+```
+systemctl enable docker
+```
+Now we will inspect the containers themself.
+```
+docker inspect -f "{{.Name}} -> {{.HostConfig.RestartPolicy.Name}}" $(docker ps -aq)
+```
+Any container that does not have always or unless-stopped does not survive a reboot. For containers that do not have this set, we can set these docker modules to work on reboot.
+```
+docker update --restart unless-stopped <container_name_or_id>
+```
+This needs to be done for every individual docker module present.
+
 
 # arch.linux.install
 

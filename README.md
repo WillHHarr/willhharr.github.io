@@ -1,3 +1,22 @@
+# docker.container.setup
+
+1.) Setting up enviroment
+Before docker can be installed, a VM first was set up within a prox-mox manager and configured.
+
+2.) Downloading Docker
+As the regular apt install of docker is frequently behind the main up to date version of Docker, it is advised to install Docker through this method instead.
+By running the following commands, you are able to properly install the program with the latest updated versions
+```export DISTRO=ubuntu
+
+sudo apt update
+sudo apt install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL "https://download.docker.com/linux/${DISTRO}/gpg" -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin```
+
+
 # arch.linux.install
 
 Acquiring a 2026.10.01 ISO distribution of Arch Linux, I choose to utilize ProxMox to create an Arch VM.
